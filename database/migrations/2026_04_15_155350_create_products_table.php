@@ -19,6 +19,8 @@ return new class extends Migration
             $table->decimal('price', 10, 2);
             $table->softDeletes();
             $table->timestamps();
+
+            $table->index(['merchant_id', 'category_id']);
         });
     }
 

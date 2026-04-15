@@ -17,10 +17,6 @@ return new class extends Migration
             
             $table->timestamps();
         });
-
-        Schema::table('users', function (Blueprint $table) {
-            $table->foreign('merchant_id')->references('id')->on('merchants')->cascadeOnDelete();
-        });
     }
 
     /**
@@ -28,9 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropForeign(['merchant_id']);
-        });
         Schema::dropIfExists('merchants');
     }
 };

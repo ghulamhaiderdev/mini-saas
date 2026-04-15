@@ -17,6 +17,8 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->decimal('total', 10, 2);
             $table->timestamps();
+
+            $table->index(['merchant_id', 'created_at']);
         });
     }
 
