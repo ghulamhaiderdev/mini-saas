@@ -12,9 +12,15 @@ class ProductService
     /**
      * Get all products for the current merchant with relations.
      */
-    public function getAllProducts(): Collection
+    public function getAllProducts(): \Illuminate\Support\Collection
     {
-        return Product::with(['category', 'variations', 'addons'])->get();
+        $merchantId = auth()->user()->merchant_id;
+
+        return \Illuminate\Support\Facades\Cache::remember(
+            "merchant_{$merchantId}_products",
+            now()->addMinutes(10),
+            fn() => Product::with(['category', 'variations', 'addons'])->get()
+        );
     }
 
     /**

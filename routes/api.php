@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\OrderController;
 use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\Route;
@@ -33,5 +34,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Product Management
     Route::apiResource('products', ProductController::class)->only(['index', 'store']);
+
+    // Order Management
+    Route::apiResource('orders', OrderController::class)->only(['index', 'show', 'store']);
 
 });
